@@ -6,19 +6,16 @@
 </a>
 
 <p align="center">
-  <a href="https://spectatorview.com/"><strong>Open Studio ↗</strong></a> &nbsp; · &nbsp;
-  <a href="https://spectatorview.com/integration#try-view">Try the demos</a> &nbsp; · &nbsp;
-  <a href="https://spectatorview.com/integration">Add to your app</a> &nbsp; · &nbsp;
+  <a href="https://spectatorview.com/"><strong>Open Studio ↗</strong></a> ·
+  <a href="https://spectatorview.com/integration#try-view">Try the demo</a> ·
   <a href="sdk/README.md">SDK guide</a>
 </p>
 
-**Spectator View** records you and your smart glasses app in the same shot. Film yourself with a phone or webcam and Studio places the display beside your face, following your head as you move. Anyone can watch the finished video without glasses.
-
-[Watch the trailer](https://spectatorview.com/trailer.mp4) · [Recording guide](docs/RECORDING.md) · [Run locally](#run-locally) · [Self-host](#self-host)
+**Spectator View** is an open-source recorder for smart glasses apps. Film yourself with a phone or webcam and Studio places the display beside your face, following your head as you move. Anyone can watch the finished video without glasses.
 
 ## Try it without glasses
 
-1. **Pair.** Open the [Even G2 demo](https://spectatorview.com/demo?platform=g2&record=1&v=2) or [Meta Ray-Ban Display demo](https://spectatorview.com/demo?platform=mrbd&record=1) in a second window. In [Studio](https://spectatorview.com/), select **Connect glasses** and enter the four-digit PIN. You can choose **Record the display only** to skip the camera.
+1. **Pair.** Open the [Even G2 demo](https://spectatorview.com/demo?platform=g2&record=1&v=2) or [Meta Ray-Ban Display demo](https://spectatorview.com/demo?platform=mrbd&record=1) in a second window. In [Studio](https://spectatorview.com/), choose **Connect glasses** and enter the four-digit PIN. You can skip the camera with **Record the display only**.
 2. **Frame your shot.** Move the display, change its size and angle, or add a glow. Press **Record** when you’re ready. Use the arrow keys in the demo window to trigger inputs. Keep Studio visible while recording.
 3. **Save a take.** Stop recording, then open **Takes** to share a small copy or save the high-quality render when it’s ready. You can record another take without pairing again.
 
@@ -26,7 +23,7 @@
 | :---: | :---: |
 | [![Studio showing the display size, distance and tilt controls beside the wearer](docs/images/framing.jpg)](docs/images/framing.jpg) | [![Takes showing a pool game recording with Small and High quality downloads](docs/images/takes.jpg)](docs/images/takes.jpg) |
 
-With glasses, [scan the QR code for your device](https://spectatorview.com/integration#try-view). You can narrate the walkthrough, include app sounds and save the camera and projected overlay as separate video files.
+With glasses, [scan the QR code for your device](https://spectatorview.com/integration#try-view). The [recording guide](docs/RECORDING.md) covers narration, app sounds and saving the camera and overlay as separate files.
 
 ## Add recording to your app
 
