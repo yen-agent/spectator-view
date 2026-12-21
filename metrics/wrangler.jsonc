@@ -1,0 +1,11 @@
+{
+ "$schema":"../node_modules/wrangler/config-schema.json",
+ "name":"spectator-counts-example",
+ "main":"index.ts",
+ "compatibility_date":"2026-12-06",
+ "observability":{"enabled":false},
+ "durable_objects":{"bindings":[{"name":"TOTALS","class_name":"Totals"}]},
+ "migrations":[{"tag":"v1","new_sqlite_classes":["Totals"]}],
+ "ratelimits":[{"name":"LIMIT","namespace_id":"2814307","simple":{"limit":120,"period":60}}],
+ "vars":{"STUDIO":"https://example.com"}
+}

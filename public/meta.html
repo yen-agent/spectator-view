@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <link rel="icon" href="/spectator-view.png" type="image/png" sizes="512x512" />
+    <link rel="apple-touch-icon" href="/spectator-view.png" />
+    <title>Spectator View — Open the demo in Meta AI</title>
+    <style>
+      body {
+        margin: 0;
+        min-height: 100dvh;
+        display: grid;
+        place-content: center;
+        justify-items: center;
+        gap: 14px;
+        padding: 24px;
+        text-align: center;
+        background: #0f1011;
+        color: #f4f5f2;
+        font: 17px/1.45 system-ui, sans-serif;
+      }
+      h1 {
+        margin: 6px 0 0;
+        font-size: 26px;
+        letter-spacing: -0.01em;
+      }
+      p {
+        margin: 0;
+        max-width: 34ch;
+        color: #a3a6a6;
+      }
+      #go {
+        margin-top: 8px;
+        padding: 14px 24px;
+        border-radius: 999px;
+        background: #cefa70;
+        color: #10120f;
+        font-weight: 600;
+        text-decoration: none;
+      }
+      a.back {
+        color: #a3a6a6;
+        font-size: 15px;
+      }
+    </style>
+  </head>
+  <body>
+    <img src="/spectator-view.svg" alt="" width="44" height="44" />
+    <h1 id="title">Scan with your phone</h1>
+    <p id="text">
+      This link opens the Meta Ray-Ban Display demo in the Meta AI app on your
+      phone.
+    </p>
+    <a id="go" hidden>Open in Meta AI</a>
+    <p id="status" role="status"></p>
+    <a class="back" href="/integration#try-view">Back to Try Spectator View</a>
+    <script>
+      // Same hand-over as The Paper Vault: a phone passes the demo to Meta AI,
+      // which sends it to the glasses. Developer Mode must be on in Meta AI.
+      const app = location.origin + "/demo?platform=mrbd&record=1";
+      const deep =
+        "fb-viewapp://web_app_deep_link?appName=" +
+        encodeURIComponent("Spectator View demo") +
+        "&appUrl=" +
+        encodeURIComponent(app);
+      const phone =
+        /Android|iPhone|iPad|iPod/i.test(navigator.userAgent) ||
+        (navigator.maxTouchPoints > 1 && /Macintosh/.test(navigator.userAgent));
+      if (phone) {
+        const go = document.getElementById("go");
+        go.href = deep;
+        go.hidden = false;
+        document.getElementById("title").textContent = "Opening Meta AI…";
+        document.getElementById("text").textContent =
+          "Meta AI sends the demo to your glasses. Open it there to see a PIN.";
+        setTimeout(() => (location.href = deep), 350);
+        setTimeout(() => {
+          if (!document.hidden)
+            document.getElementById("status").textContent =
+              "If Meta AI did not open, tap the button. Developer Mode must be on.";
+        }, 2200);
+      }
+    </script>
+  </body>
+</html>

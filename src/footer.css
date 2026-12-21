@@ -1,0 +1,219 @@
+#site-footer {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 22px;
+  min-height: 74px;
+  padding: 15px 0;
+  border-top: 1px solid var(--line);
+  font-size: 13px;
+  color: var(--muted);
+}
+#site-footer .credit {
+  margin-right: auto;
+  line-height: 2;
+}
+#site-footer svg {
+  display: inline-block;
+  width: 17px;
+  height: 17px;
+  color: var(--accent);
+  vertical-align: middle;
+}
+#site-footer .credit svg {
+  width: 15px;
+  height: 15px;
+  margin: -2px 2px 0;
+}
+#site-footer a {
+  color: inherit;
+  text-decoration: none;
+}
+#site-footer .credit a,
+#site-footer .contact-link {
+  color: var(--ink);
+  font-weight: 500;
+}
+#site-footer .contact-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 36px;
+  font-size: inherit;
+  background: transparent;
+  padding: 0;
+  border: 0;
+  cursor: pointer;
+}
+#site-footer a:hover,
+#site-footer button:hover {
+  color: var(--accent);
+}
+#feedback-dialog {
+  width: min(470px, 92vw);
+  max-height: 90dvh;
+  padding: 24px;
+  color: var(--ink);
+  background: #181a1b;
+  border: 1px solid #44494d;
+  border-radius: 18px;
+}
+#feedback-dialog::backdrop {
+  background: #000b;
+  backdrop-filter: blur(8px);
+}
+#feedback-dialog .feedback-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+#feedback-dialog h2 {
+  margin: 0;
+  font-size: 21px;
+  letter-spacing: -0.03em;
+}
+#feedback-dialog p {
+  margin: 14px 0 20px;
+  line-height: 1.55;
+  font-size: 15px;
+  color: #b4b8b8;
+}
+#feedback-dialog a {
+  color: var(--accent);
+  font-weight: 500;
+  text-decoration: none;
+  font-size: 16px;
+}
+#feedback-dialog a:hover {
+  text-decoration: underline;
+}
+#feedback-dialog button {
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+  color: var(--ink);
+  background: #252729;
+  padding: 0 12px;
+  border: 1px solid #393b3e;
+  border-radius: 10px;
+  min-height: 40px;
+}
+#feedback-dialog button.dismiss {
+  margin: -6px;
+  background: none;
+  border: 0;
+  font-size: 26px;
+  line-height: 1;
+  color: var(--muted);
+}
+#feedback-dialog button:hover {
+  color: var(--accent);
+}
+#feedback-dialog form {
+  display: grid;
+  gap: 16px;
+  margin-top: 20px;
+}
+#feedback-dialog label {
+  display: block;
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 500;
+}
+#feedback-dialog label span {
+  color: var(--muted);
+  font-weight: 400;
+}
+#feedback-dialog input,
+#feedback-dialog textarea {
+  display: block;
+  width: 100%;
+  margin: 6px 0 0;
+  padding: 10px 12px;
+  font:
+    400 16px/1.45 -apple-system,
+    BlinkMacSystemFont,
+    "Helvetica Neue",
+    Arial,
+    sans-serif;
+  color: var(--ink);
+  border: 1px solid #3b3e40;
+  background: #101112;
+  border-radius: 10px;
+}
+#feedback-dialog textarea {
+  resize: vertical;
+  min-height: 100px;
+}
+#feedback-dialog :is(input, textarea):focus {
+  outline: 0;
+  border-color: var(--accent);
+}
+#feedback-dialog :is(input, textarea)::placeholder {
+  color: #919695;
+}
+#feedback-dialog :is(button[type="submit"], #feedback-sent button) {
+  background: var(--accent);
+  color: #12160e;
+  width: 100%;
+  min-height: 46px;
+  font-weight: 600;
+  border: 0;
+}
+#feedback-dialog :is(button[type="submit"], #feedback-sent button):hover {
+  background: #dffe9f;
+}
+#feedback-dialog button:disabled {
+  opacity: 0.65;
+  cursor: wait;
+}
+#feedback-dialog #feedback-error {
+  color: #ffb7a5;
+  margin: 0;
+  font-size: 14px;
+}
+#feedback-dialog [hidden] {
+  display: none !important;
+}
+@media (max-height: 550px) and (min-width: 500px) {
+  #feedback-dialog {
+    width: min(600px, 94vw);
+    padding: 16px 20px;
+  }
+  #feedback-dialog form {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px 14px;
+    margin-top: 12px;
+  }
+  #feedback-dialog form :is(label:has(textarea), button, p) {
+    grid-column: 1/-1;
+  }
+  #feedback-dialog textarea {
+    height: 84px;
+    min-height: 68px;
+  }
+}
+@media (max-width: 720px) {
+  #site-footer {
+    justify-content: center;
+    gap: 4px 18px;
+  }
+  #site-footer .credit {
+    width: 100%;
+    text-align: center;
+  }
+}
+@media (max-width: 370px) {
+  #site-footer {
+    column-gap: 11px;
+    font-size: 12px;
+  }
+  #site-footer .contact-link {
+    gap: 4px;
+  }
+  #feedback-dialog {
+    padding: 18px;
+  }
+}

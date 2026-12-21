@@ -1,0 +1,42 @@
+{
+  "name": "spectator-view",
+  "version": "0.6.3",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 0.0.0.0 --port 5190",
+    "build": "tsc --noEmit && vite build && npm run build:sdk && node scripts/package-sdk.mjs",
+    "build:sdk": "vite build --config vite.sdk.config.ts && tsc -p sdk/tsconfig.json",
+    "preview": "vite preview --host 0.0.0.0 --port 4190",
+    "test": "tsx --test tests/*.test.ts mail/*.test.ts",
+    "test:browser": "playwright test",
+    "backend:dev": "wrangler dev --config worker/wrangler.jsonc --port 8790",
+    "backend:types": "wrangler types --config worker/wrangler.jsonc worker/env.d.ts",
+    "backend:check": "tsc -p worker/tsconfig.json && wrangler deploy --config worker/wrangler.jsonc --dry-run",
+    "backend:deploy": "wrangler deploy --config worker/wrangler.jsonc",
+    "assets": "node scripts/prepare-assets.mjs",
+    "metrics": "node scripts/metrics.mjs",
+    "check": "npm run build && npm run backend:check && npm run check:optional && npm test && node scripts/check-release.mjs",
+    "check:optional": "wrangler types --config mail/wrangler.jsonc mail/env.d.ts && tsc -p mail/tsconfig.json && wrangler deploy --config mail/wrangler.jsonc --dry-run && wrangler types --config metrics/wrangler.jsonc metrics/env.d.ts && tsc -p metrics/tsconfig.json && wrangler deploy --config metrics/wrangler.jsonc --dry-run"
+  },
+  "dependencies": {
+    "@evenrealities/even_hub_sdk": "0.0.16",
+    "@evenrealities/pretext": "0.1.4",
+    "@mediapipe/tasks-vision": "1.3.0",
+    "mediabunny": "1.66.8",
+    "modern-screenshot": "4.7.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.64.1",
+    "@types/node": "^22.0.0",
+    "fflate": "0.8.4",
+    "tsx": "^4.23.15",
+    "typescript": "^5.7.0",
+    "vite": "^8.3.6",
+    "wrangler": "4.171.0"
+  },
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.12.0"
+  }
+}

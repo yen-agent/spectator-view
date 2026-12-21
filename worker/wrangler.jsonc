@@ -1,0 +1,17 @@
+{
+  "$schema": "../node_modules/wrangler/config-schema.json",
+  "name": "spectator-relay-example",
+  "main": "index.ts",
+  "compatibility_date": "2026-12-06",
+  "compatibility_flags": ["nodejs_compat"],
+  "durable_objects": {
+    "bindings": [
+      { "name": "ROOMS", "class_name": "CaptureRoom" },
+      { "name": "LIMITS", "class_name": "RateLimit" },
+    ],
+  },
+  "migrations": [
+    { "tag": "v1", "new_sqlite_classes": ["CaptureRoom", "RateLimit"] },
+  ],
+  "observability": { "enabled": false },
+}

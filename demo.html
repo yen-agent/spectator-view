@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1,viewport-fit=cover"
+    />
+    <meta name="mrbd-web-app-capable" content="yes" />
+    <meta
+      name="description"
+      content="A live Spectator View demo for Even G2 and Meta Ray-Ban Display. Try the controls and see each gesture on the display."
+    />
+    <link rel="icon" href="/spectator-view.png" type="image/png" sizes="512x512" />
+    <link rel="apple-touch-icon" href="/spectator-view.png" />
+    <title>Spectator View — Glasses demo</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: #000;
+        color: white;
+        font:
+          20px system-ui,
+          sans-serif;
+      }
+      main {
+        width: 100%;
+        height: 100dvh;
+        display: grid;
+        place-items: center;
+        overflow: hidden;
+      }
+      canvas {
+        width: min(100vw, 100dvh);
+        aspect-ratio: 1;
+        display: block;
+        touch-action: manipulation;
+        outline: 0;
+      }
+      main[data-platform="g2"] canvas {
+        width: min(100vw, 200dvh);
+        aspect-ratio: 2;
+      }
+      #gate {
+        position: fixed;
+        inset: 0;
+        display: grid;
+        place-content: center;
+        justify-items: center;
+        gap: 14px;
+        background: radial-gradient(ellipse at 50% 40%, #16190f, #000 70%);
+        text-align: center;
+        padding: 20px;
+        font-size: 17px;
+      }
+      #gate[hidden] {
+        display: none;
+      }
+      #g2-option {
+        font-size: 15px;
+        padding: 8px;
+        color: #ddd;
+      }
+      #g2-option input { accent-color: #cefa70; }
+      #gate h1 {
+        margin: 6px 0 0;
+        font-size: 26px;
+        letter-spacing: -0.01em;
+      }
+      #gate p {
+        margin: 0;
+        color: #a3a6a6;
+      }
+      #gate b {
+        color: #f4f5f2;
+        font-weight: 600;
+      }
+      output {
+        margin: 10px 0 14px;
+        font:
+          600 64px ui-monospace,
+          "SFMono-Regular",
+          monospace;
+        letter-spacing: 14px;
+        padding-left: 14px;
+        color: #cefa70;
+      }
+      button {
+        color: #f4f5f2;
+        background: #181a1b;
+        font: inherit;
+        font-size: 15px;
+        border: 1px solid #303234;
+        border-radius: 999px;
+        padding: 12px 22px;
+        cursor: pointer;
+      }
+      button:hover {
+        border-color: #a3a6a6;
+      }
+      button:focus-visible {
+        outline: 2px solid #cefa70;
+        outline-offset: 3px;
+      }
+      #g2-link {
+        text-align: center;
+        padding: 24px;
+        max-width: 380px;
+      }
+      #g2-link h1 {
+        font-size: 24px;
+        letter-spacing: -0.5px;
+        margin: 14px 0 8px;
+      }
+      #g2-link p {
+        font-size: 16px;
+        color: #b6b9b8;
+        line-height: 1.5;
+        margin: 0;
+      }
+      #g2-link button { margin-top: 20px; }
+      #g2-link[hidden], canvas[hidden] { display: none; }
+      #gesture {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+      }
+      @media (max-height: 360px) {
+        #gate {
+          gap: 9px;
+          font-size: 16px;
+        }
+        output {
+          font-size: 38px;
+          margin: 0;
+        }
+        #gate h1,
+        #gate img {
+          display: none;
+        }
+        button {
+          padding: 9px 18px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <canvas
+        tabindex="0"
+        role="application"
+        aria-label="Spectator View"
+      ></canvas>
+      <div id="gesture" role="status"></div>
+      <section id="g2-link" hidden>
+        <img src="/spectator-view.svg" alt="" width="44" height="44" />
+        <h1>Spectator View</h1>
+        <p role="status"></p>
+        <button type="button" hidden>Retry images</button>
+      </section>
+    </main>
+    <section id="gate" hidden>
+      <img src="/spectator-view.svg" alt="" width="44" height="44" />
+      <h1>Record this demo</h1>
+      <p>Open <b id="host"></b> and enter this PIN</p>
+      <output></output>
+      <label id="g2-option" hidden><input type="checkbox" id="g2-text" /> Use text animation only</label>
+      <button>Continue without recording</button>
+    </section>
+    <script type="module" src="/src/demo.ts"></script>
+  </body>
+</html>

@@ -1,0 +1,33 @@
+node_modules/
+dist/
+sdk/dist/
+.wrangler/
+.dev.vars*
+artifacts/
+test-results/
+playwright-report/
+.DS_Store
+
+metrics/env.d.ts
+mail/env.d.ts
+
+# Local settings and credentials.
+.env
+.env.*
+!.env.example
+*.log
+*.tsbuildinfo
+coverage/
+.debug-build-*/
+
+# Site-specific media, debug builds and release artifacts.
+/media/
+/Footage/
+/public/debug/
+/public/share.jpg
+/public/downloads/
+*.y4m
+*.mp4
+*.mov
+*.pem
+*.key

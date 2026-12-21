@@ -1,0 +1,707 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" href="/spectator-view.svg" type="image/svg+xml" />
+    <meta
+      name="description"
+      content="Add Spectator View to an Even Realities G2 or Meta Ray-Ban Display app: show a PIN on the glasses, then record what the wearer sees in the browser."
+    />
+    <title>Spectator View — Developer guide</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      [hidden] {
+        display: none !important;
+      }
+      :root {
+        color-scheme: dark;
+        --accent: #cefa70;
+        --ink: #f4f5f2;
+        --line: #303234;
+        --muted: #b4b8b8;
+      }
+      body {
+        display: flex;
+        flex-direction: column;
+        min-height: 100vh;
+        min-height: 100dvh;
+        font:
+          16px/1.5 -apple-system,
+          BlinkMacSystemFont,
+          "Helvetica Neue",
+          Arial,
+          sans-serif;
+        background: #0e0f10;
+        color: var(--ink);
+        margin: 0;
+      }
+      main,
+      #site-footer,
+      header {
+        width: min(90%, 920px);
+        margin: 0 auto;
+      }
+      #site-footer {
+        margin-top: auto;
+      }
+      header,
+      .row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+      }
+      header {
+        height: 74px;
+        border-bottom: 1px solid var(--line);
+        font-size: 14px;
+      }
+      header a {
+        color: inherit;
+      }
+      header a:first-child {
+        font-size: 17px;
+        font-weight: 550;
+        letter-spacing: -0.03em;
+      }
+      main {
+        padding: clamp(34px, 5vw, 64px) 0;
+      }
+      h1,
+      h2,
+      p {
+        margin: 0;
+      }
+      h1 {
+        font-size: clamp(35px, 5vw, 56px);
+        line-height: 1.1;
+        letter-spacing: -0.04em;
+        font-weight: 550;
+        text-wrap: balance;
+      }
+      h2 {
+        font-size: 22px;
+        letter-spacing: -0.03em;
+        font-weight: 550;
+      }
+      p {
+        color: var(--muted);
+        margin: 10px 0 0;
+        text-wrap: pretty;
+      }
+      strong {
+        font-weight: 550;
+        color: var(--ink);
+      }
+      a {
+        color: var(--accent);
+        text-decoration: none;
+      }
+      a:hover {
+        text-decoration: underline;
+        text-underline-offset: 4px;
+      }
+      button,
+      select {
+        font: inherit;
+        font-weight: 550;
+        background: #232527;
+        color: var(--ink);
+        border: 1px solid #393b3e;
+        border-radius: 10px;
+        padding: 0 16px;
+        min-height: 44px;
+        cursor: pointer;
+      }
+      button {
+        color: #111605;
+        background: var(--accent);
+        border: 0;
+      }
+      button:hover {
+        background: #dffe9f;
+      }
+      select {
+        max-width: 100%;
+        margin-left: 8px;
+      }
+      textarea {
+        display: block;
+        width: 100%;
+        font:
+          14px/1.6 ui-monospace,
+          monospace;
+        margin-top: 12px;
+        resize: vertical;
+        min-height: 14rem;
+        padding: 16px;
+        background: #0e0f10;
+        color: var(--ink);
+        border: 1px solid var(--line);
+        border-radius: 8px;
+      }
+      .cards {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 18px;
+        margin: 32px 0 20px;
+      }
+      .card,
+      .tool {
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        background: #181a1b;
+        padding: 22px;
+        min-width: 0;
+      }
+      .card .row {
+        flex-wrap: wrap;
+        gap: 4px 10px;
+      }
+      .card {
+        display: flex;
+        flex-direction: column;
+      }
+      .device span,
+      .links,
+      details p,
+      .card p,
+      .card button,
+      summary,
+      .card small {
+        font-size: 15px;
+      }
+      .device h2 {
+        color: var(--ink);
+      }
+      .device:hover {
+        text-decoration: none;
+      }
+      .device:hover span {
+        text-decoration: underline;
+        text-underline-offset: 4px;
+      }
+      .shot {
+        display: grid;
+        place-items: center;
+        background: #050505;
+        height: 136px;
+        margin: 14px 0 6px;
+        border-radius: 10px;
+      }
+      .shot img {
+        max-width: 94%;
+        max-height: 116px;
+        width: auto;
+        height: auto;
+      }
+      .qr-line {
+        margin-top: 12px;
+        display: flex;
+        align-items: center;
+        gap: 18px;
+      }
+      .qr-line img {
+        display: block;
+        background: white;
+        padding: 5px;
+        border-radius: 7px;
+        image-rendering: pixelated;
+      }
+      .card small {
+        display: block;
+        color: var(--muted);
+        margin: 14px 0 20px;
+      }
+      .qr-zoom {
+        position: relative;
+        padding: 0;
+        margin-right: 6px;
+        border-radius: 7px;
+        cursor: zoom-in;
+      }
+      .qr-zoom::after {
+        content: "";
+        position: absolute;
+        bottom: -10px;
+        right: -10px;
+        width: 24px;
+        height: 24px;
+        border-radius: 50%;
+        background: #232527 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='10' cy='10' r='7'/%3E%3Cpath d='M15 15l6 6M7 10h6M10 7v6'/%3E%3C/svg%3E") center / 16px no-repeat;
+        border: 1px solid #525658;
+      }
+      .qr-zoom:hover,
+      .qr-zoom:focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 3px;
+      }
+      html:has(#qr-dialog[open]) {
+        overflow: hidden;
+      }
+      #qr-dialog {
+        width: min(520px, 92vw, 100dvh - 100px);
+        max-width: none;
+        max-height: 96dvh;
+        padding: 0;
+        border: 0;
+        background: transparent;
+        color: var(--ink);
+      }
+      #qr-dialog::backdrop {
+        background: #000d;
+        backdrop-filter: blur(8px);
+      }
+      #qr-dialog .row {
+        margin-bottom: 12px;
+      }
+      #qr-dialog h2 {
+        font-size: 19px;
+      }
+      #qr-dialog button {
+        display: grid;
+        place-items: center;
+        flex: 0 0 44px;
+        padding: 0;
+        color: var(--ink);
+        background: #282a2b;
+        border-radius: 50%;
+      }
+      #qr-dialog button:hover {
+        color: var(--accent);
+      }
+      #qr-dialog img {
+        display: block;
+        width: 100%;
+        aspect-ratio: 1;
+        background: white;
+        border-radius: 14px;
+        image-rendering: pixelated;
+      }
+      #result {
+        color: var(--accent);
+        font-size: 14px;
+      }
+      .guide-links,
+      .tool {
+        margin: 28px 0;
+      }
+      .tool .row {
+        flex-wrap: wrap;
+      }
+      .tool details {
+        border-bottom: 0;
+        padding: 16px 0 0;
+        margin-top: 20px;
+        border-top: 1px solid var(--line);
+      }
+      .links {
+        display: flex;
+        align-items: center;
+        gap: 14px 22px;
+        flex-wrap: wrap;
+      }
+      details {
+        border-bottom: 1px solid var(--line);
+        padding: 17px 0;
+      }
+      summary {
+        cursor: pointer;
+        font-weight: 550;
+      }
+      summary:hover {
+        color: var(--accent);
+      }
+      .next {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px 24px;
+        flex-wrap: wrap;
+        margin: 4px 0 28px;
+        padding: 22px 24px;
+        border: 1px solid var(--line);
+        border-radius: 18px;
+      }
+      .next h2 {
+        margin: 0 0 4px;
+        font-size: 20px;
+      }
+      .next p {
+        margin: 0;
+        color: var(--muted);
+      }
+      .next .go {
+        display: inline-flex;
+        align-items: center;
+        min-height: 48px;
+        padding: 0 22px;
+        border-radius: 10px;
+        background: var(--accent);
+        color: #111605;
+        font-weight: 600;
+        text-decoration: none;
+      }
+      .next .go:hover {
+        background: #dffe9f;
+      }
+      @media (max-width: 720px) {
+        header {
+          height: 62px;
+        }
+        header a:first-child {
+          font-size: 15px;
+        }
+        .cards {
+          grid-template-columns: 1fr;
+          margin-top: 20px;
+        }
+        .card,
+        .tool {
+          padding: 16px;
+        }
+        h2 {
+          font-size: 19px;
+        }
+        .shot {
+          height: 120px;
+        }
+        .shot img {
+          max-height: 100px;
+        }
+        .qr-line {
+          gap: 12px;
+        }
+        .device span {
+          font-size: 14px;
+        }
+        .card .row {
+          flex-wrap: wrap;
+          gap: 3px 12px;
+        }
+        .tool label {
+          width: 100%;
+        }
+        select {
+          display: block;
+          margin: 6px 0 0;
+          width: 100%;
+        }
+      }
+      /* Try page: everything on one laptop screen. */
+      #demo {
+        padding: 28px 0 12px;
+      }
+      #demo h1 {
+        font-size: clamp(32px, 4vw, 42px);
+      }
+      #demo > p {
+        margin-top: 6px;
+      }
+      #demo .cards {
+        margin: 22px 0 14px;
+        gap: 14px;
+      }
+      #demo .card {
+        padding: 18px 20px;
+        display: flex;
+        flex-direction: column;
+      }
+      /* The QR rows of both cards sit on one line */
+      #demo .card > p {
+        flex: 1;
+      }
+      #demo .card h2 {
+        font-size: 19px;
+      }
+      #demo .shot {
+        height: 112px;
+        margin: 12px 0 4px;
+      }
+      #demo .shot img {
+        max-height: 96px;
+      }
+      #demo .card p {
+        margin-top: 8px;
+      }
+      #demo .next {
+        margin: 0 0 8px;
+        padding: 16px 20px;
+      }
+      #demo .next h2 {
+        font-size: 18px;
+      }
+      #demo .more {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        column-gap: 24px;
+        align-items: start;
+      }
+      #demo .more details {
+        padding: 12px 0;
+      }
+      @media (max-width: 720px) {
+        #demo .more {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <a href="/">← Spectator <span style="color: var(--accent)">View</span></a
+      ><a id="switch" href="#try-view">Try the demo</a>
+    </header>
+    <main id="guide">
+      <h1>Add Spectator View to your app</h1>
+      <p>Choose your glasses and paste the prompt into your coding agent.</p>
+      <section class="tool">
+        <div class="row">
+          <label for="platform"
+            >Glasses
+            <select id="platform">
+              <option value="g2">Even G2</option>
+              <option value="mrbd">Meta Ray-Ban Display</option>
+            </select></label
+          >
+          <div class="links">
+            <span id="result" role="status"></span
+            ><button id="copy">Copy prompt</button>
+          </div>
+        </div>
+        <details>
+          <summary>Read the prompt</summary>
+          <textarea
+            id="prompt"
+            readonly
+            aria-label="Integration prompt"
+          ></textarea>
+        </details>
+      </section>
+      <div class="links guide-links">
+        <a href="/sdk/README.md">SDK guide ↗</a
+        ><a href="/downloads/spectator-plugin-0.6.3.tgz"
+          >Download the plugin ↓</a
+        ><a href="https://github.com/coob113/spectator-view" target="_blank" rel="noopener noreferrer"
+          >GitHub ↗</a
+        >
+      </div>
+      <details open>
+        <summary>How pairing works</summary>
+        <p>
+          Launch your app with <code>?record=1</code> to show a four-digit PIN.
+          Enter it in Studio within three minutes. The app starts when the
+          preview connects or the wearer skips pairing.
+        </p>
+        <p>
+          Press <strong>Record</strong> in Studio to start a take. The preview
+          stays live between takes.
+        </p>
+      </details>
+      <details>
+        <summary>What gets captured?</summary>
+        <p>
+          Spectator View captures your app’s display and optional app audio.
+          System menus stay out of the recording. Native text and display timing
+          may differ from the glasses.
+        </p>
+        <p>
+          Camera footage, face tracking data and narration stay in the browser.
+          The relay receives the app display and any app sounds you enable. Use
+          sample data on sensitive screens.
+        </p>
+      </details>
+      <details>
+        <summary>Self-host Studio</summary>
+        <p>
+          Run Studio and the relay on your own infrastructure. The source
+          includes both adapters, the Cloudflare Worker, tests and setup
+          instructions.
+        </p>
+        <p>
+          <a href="/downloads/spectator-source.zip">Download the source ↓</a>
+        </p>
+        <p>
+          Spectator View uses the MIT license. Third-party assets retain their
+          own licenses.
+        </p>
+      </details>
+      <details>
+        <summary>Debug tools and older plugins</summary>
+        <p class="links">
+          <a href="https://spectatorview.com/launch-debug.png"
+            >G2 Debug Lab QR</a
+          ><a href="https://spectatorview.com/debug/?record=1">G2 Debug Lab ↗</a
+          ><a href="/?legacy=mrbd">Original MRBD relay ↗</a>
+        </p>
+      </details>
+    </main>
+    <main id="demo" hidden>
+      <h1>Try Spectator View</h1>
+      <p>
+        Open the demo on your glasses to get a PIN. No glasses? Open the
+        <a href="/demo.html?platform=g2&amp;record=1&amp;v=2" target="_blank">G2</a> or
+        <a href="/demo.html?platform=mrbd&amp;record=1" target="_blank">Meta Ray-Ban Display</a>
+        demo in a new tab. It shows a PIN too.
+      </p>
+      <div class="cards">
+        <section class="card">
+          <div class="device">
+            <h2>Even G2</h2>
+            <div class="shot">
+              <img
+                src="/preview-g2.png"
+                alt="Green orbit on the wide G2 display"
+                width="576"
+                height="288"
+              /></div
+          ></div>
+          <p>
+            Scan this QR code from Even Hub’s developer menu on your paired
+            phone. A PIN appears on your glasses.
+          </p>
+          <div class="qr-line">
+            <button type="button" class="qr-zoom" aria-haspopup="dialog"
+              aria-label="Enlarge Even G2 QR code">
+              <img src="/launch-view.png?v=2" alt="" width="92" height="92" />
+            </button>
+            <a href="/demo.html?platform=g2&amp;record=1&amp;v=2">Launch on G2 ↗</a>
+          </div>
+        </section>
+        <section class="card">
+          <div class="device">
+            <h2>Meta Ray-Ban Display</h2>
+            <div class="shot">
+              <img
+                src="/preview-mrbd.png"
+                alt="A right swipe shown on the square display"
+                width="600"
+                height="600"
+              /></div
+          ></div>
+          <p>
+            Scan this QR code with your phone’s camera to open the demo in Meta
+            AI. A PIN appears on your glasses.
+          </p>
+          <div class="qr-line">
+            <button type="button" class="qr-zoom" aria-haspopup="dialog"
+              aria-label="Enlarge Meta Ray-Ban Display QR code">
+              <img src="/launch-meta.png" alt="" width="92" height="92" />
+            </button>
+            <a href="/meta.html">Open in Meta AI ↗</a>
+          </div>
+        </section>
+      </div>
+      <div class="next">
+        <div>
+          <h2>Got the PIN?</h2>
+          <p>Enter it in Spectator View, then press Record when you’re ready.</p>
+        </div>
+        <a class="go" href="/#connect">Enter PIN →</a>
+      </div>
+      <div class="more">
+      <details>
+        <summary>Browser controls</summary>
+        <p>
+          Use the arrow keys to swipe and Enter to tap or pinch. In the G2
+          preview, hold and release H to test a long press. Escape simulates a
+          double tap.
+        </p>
+        <p>
+          The Meta demo streams its display using the same plugin as other apps.
+          <a href="/demo.html?record=1&amp;platform=mrbd&amp;transport=jpeg" target="_blank">Compare JPEG capture ↗</a>
+        </p>
+      </details>
+      <details>
+        <summary>Framing and sync</summary>
+        <p>
+          Wearer POV positions the display in front of your eyes. Audience keeps
+          the display in frame with text facing the camera. Flip display text flips the
+          display independently of the camera.
+        </p>
+        <p>
+          Studio syncs automatically. If the display trails your gestures, drag
+          the sync slider right to delay the camera. Drag left to delay the
+          display.
+        </p>
+      </details>
+      </div>
+    </main>
+    <dialog id="qr-dialog" aria-labelledby="qr-title">
+      <div class="row">
+        <h2 id="qr-title"></h2>
+        <button type="button" aria-label="Close" autofocus>
+          <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true">
+            <path d="M4 4l12 12M4 16L16 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+          </svg>
+        </button>
+      </div>
+      <img alt="Demo QR code" />
+    </dialog>
+    <footer id="site-footer"></footer>
+    <script type="module" src="/src/guide-footer.ts"></script>
+    <script type="module">
+      import { relayOrigin } from "/src/endpoints.ts";
+      const studioOrigin = location.origin;
+      const qrDialog = document.getElementById("qr-dialog");
+      for (const button of document.querySelectorAll(".qr-zoom")) {
+        button.onclick = () => {
+          const title = button.closest(".card").querySelector("h2").textContent;
+          document.getElementById("qr-title").textContent = title;
+          qrDialog.querySelector("img").src = button.querySelector("img").src;
+          qrDialog.showModal();
+        };
+      }
+      qrDialog.querySelector("button").onclick = () => qrDialog.close();
+      qrDialog.onclick = (event) => {
+        if (event.target === qrDialog) qrDialog.close();
+      };
+      function showPage() {
+        if (qrDialog.open) qrDialog.close();
+        const demo = ["#try-view", "#try-debug"].includes(location.hash);
+        document.getElementById("demo").hidden = !demo;
+        document.getElementById("guide").hidden = demo;
+        const link = document.getElementById("switch");
+        link.href = demo ? "#guide" : "#try-view";
+        link.textContent = demo ? "Developer guide" : "Try the demo";
+        document.title = demo
+          ? "Spectator View — Try the demo"
+          : "Spectator View — Developer guide";
+        window.scrollTo(0, 0);
+      }
+      window.addEventListener("hashchange", showPage);
+      showPage();
+      const select = document.getElementById("platform"),
+        promptField = document.getElementById("prompt"),
+        result = document.getElementById("result");
+      function refresh() {
+        const er = select.value === "g2";
+        const specific = er
+          ? "Import G2Recorder and pair from spectator-plugin/g2. Capture native timers before importing the Even SDK. Use pair() to show the PIN in a single native startup page with tap to skip, then useExistingPage() and wrapBridge() so the normal startup becomes a rebuild. Route all later display calls through that bridge. Keep one event capture container and serialize native calls. Include the exact HTTPS relay origin in app.json network permissions."
+          : "Import startMRBD from spectator-plugin/mrbd and call it with the app root, the original mount callback and {apiUrl, studioUrl}. Include overlays, focus, scroll and app artwork inside the capture root. Preserve native activation and Back. For apps fully rendered to one readable canvas, attach canvasAdapter(canvas) from spectator-plugin/mrbd. Retain the DOM adapter for HTML overlays. Test WebGL and external assets.";
+        promptField.value =
+          "Add Spectator View recording to this " +
+          (er ? "Even G2" : "Meta Ray-Ban Display") +
+          " app. Read " + studioOrigin + "/sdk/README.md and inspect how this app starts and renders. Install " + studioOrigin + "/downloads/spectator-plugin-0.6.3.tgz with npm. Set apiUrl to " + relayOrigin + " and use " + studioOrigin + "/ as the Studio URL. Pair only when the URL contains ?record=1. " +
+          specific +
+          " Start once when Studio is ready to preview or the wearer skips. Keep the display live across takes. Handle expiry, cancellation and offline startup. Close the plugin on app exit. Only include display content intended for recording. Connect app-generated audio only with explicit opt-in. Test normal launch, PIN pairing, Skip, input, display changes, reconnect and video download. Give me the recording launch URL and any hardware checks remaining.";
+        result.textContent = "";
+      }
+      select.onchange = refresh;
+      refresh();
+      document.getElementById("copy").onclick = async () => {
+        try {
+          await navigator.clipboard.writeText(promptField.value);
+          result.textContent = "Copied";
+        } catch {
+          promptField.closest("details").open = true;
+          promptField.select();
+          result.textContent = "Copy the selected text";
+        }
+      };
+    </script>
+  </body>
+</html>

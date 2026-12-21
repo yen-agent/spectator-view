@@ -1,0 +1,4 @@
+* text=auto
+public/vision/* linguist-generated=true
+worker/env.d.ts linguist-generated=true
+public/licenses/* linguist-vendored=true

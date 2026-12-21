@@ -1,0 +1,29 @@
+{
+  "name": "spectator-plugin",
+  "version": "0.6.3",
+  "description": "Spectator View recording plugin for Even G2 and Meta Ray-Ban Display apps",
+  "type": "module",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE",
+    "LICENSE-modern-screenshot"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./g2": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./mrbd": {
+      "types": "./dist/mrbd.d.ts",
+      "import": "./dist/mrbd.js"
+    }
+  },
+  "license": "MIT"
+}
