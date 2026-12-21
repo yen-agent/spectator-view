@@ -1,5 +1,9 @@
 # Recording with Spectator View
 
+[Open Studio](https://spectatorview.com/) · [Watch the 24-second trailer](https://spectatorview.com/trailer.mp4) · [Demo apps](https://spectatorview.com/integration#try-view)
+
+![Spectator View Studio showing a connected Meta Ray-Ban Display pool game with camera, narration and display controls](images/studio.jpg)
+
 ## Record
 
 1. Open a recording-enabled app on the glasses. For [Spectator View](https://spectatorview.com/integration.html#try-view), scan the Even G2 QR or add the MRBD link to Meta AI’s Web Apps.
