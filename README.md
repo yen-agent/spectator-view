@@ -4,6 +4,8 @@ Record a smart glasses app with the wearer and the display in the same shot. Spe
 
 [Open Studio](https://spectatorview.com/) · [Try the demos](https://spectatorview.com/integration#try-view) · [Add to your app](https://spectatorview.com/integration) · [SDK guide](sdk/README.md)
 
+<img src="docs/ski-demo.jpg" alt="A Spectator View recording of a skier wearing smart glasses, with a trail map projected beside his face" width="460">
+
 ## Try it without glasses
 
 1. Open the [Even G2 demo](https://spectatorview.com/demo?platform=g2&record=1&v=2) or [Meta Ray-Ban Display demo](https://spectatorview.com/demo?platform=mrbd&record=1) in a separate window.

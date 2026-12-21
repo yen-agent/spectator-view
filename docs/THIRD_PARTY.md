@@ -14,4 +14,6 @@
 
 Spectator View Plugin includes modern-screenshot 4.7.0 in the MRBD bundle under its MIT license. See `sdk/LICENSE-modern-screenshot` and `public/licenses/modern-screenshot.txt`. The downloadable source release excludes the private G2 debug example, quartz files and any local camera test fixtures.
 
-The hosted homepage shows contributed Spectator View recordings. The videos, their posters and the hosted sharing image in `public/share.jpg` are excluded from the downloadable source and its MIT license. To use your own footage in a self-hosted build, provide matching `media/<id>-demo.mp4` and `media/<id>-demo.jpg` files for entries in `src/showcase.ts`. If no pairs are present, the homepage omits the carousel. The face image in `tests/fixtures` is used only by the browser tracking tests.
+The [ski demo still](ski-demo.jpg) comes from an original Spectator View recording. It illustrates the project and supplies a test frame for face tracking. The still is excluded from the MIT license for the code.
+
+The hosted homepage uses contributed recordings. The carousel videos and hosted sharing image are excluded from the source distribution. To use your own footage, provide matching `media/<id>-demo.mp4` and `media/<id>-demo.jpg` files for entries in `src/showcase.ts`. If no pairs are present, the homepage omits the carousel.

@@ -38,7 +38,7 @@ for (const name of [
   "sdk/README.md",
   "sdk/package.json",
   "sdk/tsconfig.json",
-  "tests/fixtures/face.webp",
+  "docs/ski-demo.jpg",
   "mail/tsconfig.json",
   "scripts/check-release.mjs",
   "docs/VERIFICATION.md",

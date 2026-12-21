@@ -1,9 +1,9 @@
 import { test, expect } from "@playwright/test";
 test.beforeEach(async ({ page }) => {
-  await page.route("**/tracker-fixture.webp", (route) =>
+  await page.route("**/tracker-fixture.jpg", (route) =>
     route.fulfill({
-      path: "tests/fixtures/face.webp",
-      contentType: "image/webp",
+      path: "docs/ski-demo.jpg",
+      contentType: "image/jpeg",
     }),
   );
 });
@@ -21,12 +21,12 @@ test("tracker looks for a distant wearer after they leave and return on the othe
         c.height = 720;
         const g = c.getContext("2d")!,
           photo = new Image();
-        photo.src = "/tracker-fixture.webp";
+        photo.src = "/tracker-fixture.jpg";
         await photo.decode();
         setInterval(() => {
           g.fillStyle = "#333";
           g.fillRect(0, 0, c.width, c.height);
-          if (w.pos) g.drawImage(photo, c.width * w.pos - 105, 260, 300, 200);
+          if (w.pos) g.drawImage(photo, c.width * w.pos - 100, 260, 200, 200);
         }, 40);
         return c.captureStream(25);
       },
@@ -65,9 +65,9 @@ test("face tracking still starts when the browser blocks module workers", async 
         c.height = 480;
         const ctx = c.getContext("2d")!,
           pic = new Image();
-        pic.src = "/tracker-fixture.webp";
+        pic.src = "/tracker-fixture.jpg";
         await pic.decode();
-        setInterval(() => ctx.drawImage(pic, 0, 0, 720, 480), 50);
+        setInterval(() => ctx.drawImage(pic, 80, 0, 480, 480), 50);
         return c.captureStream(20);
       },
     });
