@@ -6,6 +6,36 @@ import {
 } from "modern-screenshot";
 import { DisplayEncoder } from "./display-encoder.js";
 
+/** modern-screenshot reads its sandbox document's body synchronously
+ *  while cloning, but a just-created srcdoc iframe can still have a
+ *  null body, which makes the first capture throw. Create the sandbox
+ *  up front, mirroring the library's own construction, and wait until
+ *  it is safe to read. destroyContext removes it again. */
+async function warmSandbox(context: Context<HTMLElement>) {
+  if (!context.sandbox) {
+    const sandbox = document.createElement("iframe");
+    sandbox.width = "0";
+    sandbox.height = "0";
+    sandbox.style.visibility = "hidden";
+    sandbox.style.position = "fixed";
+    document.body.appendChild(sandbox);
+    sandbox.srcdoc =
+      '<!DOCTYPE html><meta charset="UTF-8"><title></title><body>';
+    context.sandbox = sandbox;
+  }
+  // A fresh iframe starts on about:blank, which already has a body;
+  // the srcdoc document replaces it asynchronously, and until its
+  // parser reaches <body> the new document's body is null. Only the
+  // srcdoc document itself, body included, is safe to read.
+  const ready = () => {
+    const doc = context.sandbox?.contentDocument;
+    return !!doc?.body && doc.URL === "about:srcdoc";
+  };
+  const deadline = performance.now() + 1000;
+  while (!ready() && performance.now() < deadline)
+    await new Promise((resolve) => setTimeout(resolve, 5));
+}
+
 /** Sample rendered styles, focus, SVG, image assets and nested scroll offsets. */
 export function domAdapter(
   root: HTMLElement,
@@ -114,6 +144,8 @@ export function domAdapter(
             destroyContext(context);
             return null;
           }
+          await warmSandbox(context);
+          if (closed) return null;
         }
         slice = performance.now();
         const copy =
