@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>EnvironmentVariables</key>
+	<dict>
+		<key>CLAUDE_BIN</key>
+		<string>/Users/yen/.nvm/versions/node/v18.20.2/bin/claude</string>
+		<key>PATH</key>
+		<string>/Users/yen/.nvm/versions/node/v22.23.4/bin:/Users/yen/.nvm/versions/node/v18.20.2/bin:/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin</string>
+		<key>QUEUE_BRANCH</key>
+		<string>agent-queue</string>
+	</dict>
+	<key>Label</key>
+	<string>com.yen.agent-queue.spectatorview</string>
+	<key>ProgramArguments</key>
+	<array>
+		<string>/bin/bash</string>
+		<string>/Users/yen/.agent-queue/runner.sh</string>
+		<string>/Users/yen/repo/spectator-view-queue</string>
+	</array>
+	<key>RunAtLoad</key>
+	<false/>
+	<key>StandardErrorPath</key>
+	<string>/Users/yen/Library/Logs/agent-queue.spectatorview.err.log</string>
+	<key>StandardOutPath</key>
+	<string>/Users/yen/Library/Logs/agent-queue.spectatorview.log</string>
+	<key>StartInterval</key>
+	<integer>300</integer>
+	<key>WorkingDirectory</key>
+	<string>/Users/yen/repo/spectator-view-queue</string>
+</dict>
+</plist>
