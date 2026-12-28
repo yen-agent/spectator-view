@@ -42,20 +42,47 @@ export class FinishQueue {
     const take = this.jobs.shift();
     if (!take?.replay) return;
     this.active = take;
+    let silence: ReturnType<typeof setTimeout> | undefined;
     const fail = () => {
       if (this.active !== take) return;
+      clearTimeout(silence);
       take.renderProgress = -1;
       this.release();
       this.changed();
     };
     try {
-      const worker = (this.worker = new Worker(
-        new URL("./finish-worker.ts", import.meta.url),
-        { type: "module" },
-      ));
+      const url = new URL("./finish-worker.ts", import.meta.url);
+      const worker = (this.worker = new Worker(url, { type: "module" }));
+      // A module worker whose script fails to load may never fire an
+      // error event, which would wedge the queue on this job forever.
+      // Probe the script URL alongside: a failed fetch fails the job
+      // after a grace period, while a pending one (a slow network, or
+      // a test holding the request) proves nothing either way. A worker
+      // that has already reported in is never failed by the probe.
+      let heard = false;
+      const probeFailed = () => {
+        setTimeout(() => {
+          if (!heard) fail();
+        }, 5000);
+      };
+      void fetch(url).then(
+        (res) => {
+          if (!res.ok) probeFailed();
+        },
+        probeFailed,
+      );
+      // A worker that loads but never reports is just as stuck. Any
+      // message resets the clock; a full minute of silence fails it.
+      const arm = () => {
+        clearTimeout(silence);
+        silence = setTimeout(fail, 60000);
+      };
+      arm();
       worker.onerror = fail;
       worker.onmessage = async ({ data }) => {
         if (this.worker !== worker) return;
+        heard = true;
+        arm();
         if (data.error) return fail();
         if (data.percent !== undefined) {
           take.renderProgress = data.percent;
@@ -79,6 +106,7 @@ export class FinishQueue {
           }
           take.replay = undefined;
           take.renderProgress = undefined;
+          clearTimeout(silence);
           this.release();
           this.changed();
         } catch {
